@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "Planar Rigid-Body Dynamics for Serial Chains"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ['numpy>=1.24']
+dependencies = [
+    "numpy>=1.24",
+]
 
 [project.optional-dependencies]
 test = ["pytest>=8", "coverage>=7"]

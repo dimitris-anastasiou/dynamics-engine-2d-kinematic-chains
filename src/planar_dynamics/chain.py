@@ -124,10 +124,14 @@ class Chain:
         # Project the two Cartesian force balances into joint coordinates.
         mass = self._rotational.copy()
         force = _vector(torque, self.size) - self.friction * rates
+
+        # Accumulate the x and y terms of the joint-space balance.
         for axis in range(2):
             jacobian = (self._centres * tangents[:, axis]) @ self._ancestors
             mass += jacobian.T @ (self.masses[:, None] * jacobian)
             force -= jacobian.T @ (self.masses * bias[:, axis])
+
+        # Solve for relative joint accelerations without an explicit inverse.
         return np.linalg.solve(mass, force)
 
 
