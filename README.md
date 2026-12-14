@@ -1,4 +1,4 @@
-# Planar Rigid-Body Dynamics for Serial Chains
+# A 2D Dynamics Engine for Articulated Robots
 
 `planar_dynamics` computes the motion of a fixed-base planar serial chain from joint torques.
 - **Forward dynamics** solves the coupled equations for any positive link count.

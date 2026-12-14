@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "planar-dynamics"
 version = "0.2.0"
-description = "Planar Rigid-Body Dynamics for Serial Chains"
+description = "A 2D Dynamics Engine for Articulated Robots"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

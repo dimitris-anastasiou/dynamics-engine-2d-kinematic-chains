@@ -1,6 +1,6 @@
 # Architecture
 
-Planar Rigid-Body Dynamics for Serial Chains is implemented in `src/planar_dynamics`. See [Standalone Usage](standalone_usage.md) and [Standalone Testing](testing.md).
+[A 2D Dynamics Engine for Articulated Robots](../README.md) is implemented in `src/planar_dynamics`. See [Standalone Usage](standalone_usage.md) and [Standalone Testing](testing.md).
 
 
 ---

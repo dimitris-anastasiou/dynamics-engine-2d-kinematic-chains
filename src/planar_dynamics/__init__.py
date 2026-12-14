@@ -1,1 +1,1 @@
-"""Planar Rigid-Body Dynamics for Serial Chains."""
+"""A 2D Dynamics Engine for Articulated Robots."""
