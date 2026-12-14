@@ -61,6 +61,8 @@ In Bash on Linux, clone the repository and install it into a fresh environment.
 ```bash
 git clone https://github.com/dimitris-anastasiou/dynamics-engine-2d-kinematic-chains.git
 cd dynamics-engine-2d-kinematic-chains
+# To review an open dev branch, uncomment the next line before building.
+# git switch --track origin/dev
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .

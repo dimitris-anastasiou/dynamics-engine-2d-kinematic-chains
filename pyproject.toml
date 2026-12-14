@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "planar-dynamics"
-version = "0.1.0"
+version = "0.2.0"
 description = "Planar Rigid-Body Dynamics for Serial Chains"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,6 +20,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["unit: isolated behavior", "integration: software interfaces"]
 
 [tool.coverage.run]
 branch = true

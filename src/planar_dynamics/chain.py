@@ -5,6 +5,8 @@ from collections.abc import Sequence
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
+from .newton_euler import inverse
+
 
 Vector = NDArray[np.float64]
 
@@ -106,6 +108,28 @@ class Chain:
 
 
     def acceleration(self, state: ArrayLike, torque: ArrayLike) -> Vector:
+        """
+        Solve the Newton–Euler balances for arbitrary chain lengths.
+
+        Args:
+            state: Relative angles followed by joint rates.
+            torque: Actuator torques in N m, base first.
+
+        Returns:
+            Relative joint accelerations in rad/s squared.
+        """
+        # Separate gravity, velocity and damping from the inertial response.
+        links, tangents, rates = self._geometry(state)
+        zero = np.zeros(self.size)
+        bias = inverse(links, tangents, self.masses, rates, zero, self.gravity)
+        applied = _vector(torque, self.size) - self.friction * rates
+
+        # Each unit acceleration gives one column of the joint inertia matrix.
+        columns = [inverse(links, tangents, self.masses, zero, axis, 0.0) for axis in np.eye(self.size)]
+        return np.linalg.solve(np.column_stack(columns), applied - bias)
+
+
+    def projected_acceleration(self, state: ArrayLike, torque: ArrayLike) -> Vector:
         """
         Solve for relative joint accelerations using centre-of-mass Jacobians.
 

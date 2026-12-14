@@ -39,15 +39,20 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 From the same shell, run the complete suite, select a focused case or list tests without executing them.
 
 ```bash
-python -m pytest -v
+python -m pytest -v -ra --setup-show
 python -m pytest -k rod
+python -m pytest -m unit
+python -m pytest -m integration
 python -m pytest --collect-only
 ```
 
+Inspect `--setup-show` for fixture setup and `-ra` for skips. An empty selection fails collection. Use `-m unit` for isolated cases and `-m integration` for software interfaces.
+
 | Test file | Checks |
 |---|---|
-| `test_chain.py` | Horizontal rod, coupled two-link bias, endpoint geometry, rest and invalid inputs |
-| `test_cli.py` | Installed module output for a two-link state |
+| `unit/test_balance.py` | Analytical single and coupled rod accelerations and independent solver agreement |
+| `unit/test_chain.py` | Endpoint geometry, equilibrium and invalid inputs |
+| `integration/test_cli.py` | Installed module output |
 
 
 ---
@@ -60,7 +65,7 @@ From the same directory, start with fresh counters. The source setting in `pypro
 
 ```bash
 coverage erase
-coverage run -m pytest -v
+coverage run -m pytest -v -ra --setup-show
 coverage report -m
 coverage html
 python -m webbrowser "file://$PWD/htmlcov/index.html"

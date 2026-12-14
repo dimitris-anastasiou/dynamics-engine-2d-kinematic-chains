@@ -1,9 +1,12 @@
-"""Check the installed module entry point."""
+"""Check installed module output."""
 
 import runpy
 
 import numpy as np
 import pytest
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_example(capsys: pytest.CaptureFixture) -> None:

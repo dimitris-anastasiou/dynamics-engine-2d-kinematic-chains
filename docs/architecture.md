@@ -30,7 +30,9 @@ Planar Rigid-Body Dynamics for Serial Chains is implemented in `src/planar_dynam
 
 ## Equations of motion
 
-The original script contained separate Newton–Euler systems for one, two and three rods. This implementation projects the same rigid-body balances onto independent joint coordinates. Let $J_i$ map relative rates to centre velocity, $a_i$ sum rates through rod $i$, and $I_i=m_i l_i^2/12$ denote centre inertia. Then
+The original script contained separate Newton–Euler systems for one, two and three rods. `Chain.acceleration` generalizes these balances to any positive link count. A forward pass computes centre accelerations. A backward sum from the unloaded tip gives each joint reaction, then its moment about the rod centre and the transmitted torque. Evaluating this inverse model at zero acceleration yields the bias. Unit joint accelerations with gravity and rates disabled give the columns of the inertia matrix.
+
+`Chain.projected_acceleration` independently projects rigid-body balances onto joint coordinates for comparison. Let $J_i$ map relative rates to centre velocity, $a_i$ sum rates through rod $i$, and $I_i=m_i l_i^2/12$ denote centre inertia. Then
 
 $$
 M = Σ_i (m_i J_i^T J_i + I_i a_i^T a_i)
