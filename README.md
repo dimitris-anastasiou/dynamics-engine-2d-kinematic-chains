@@ -1,7 +1,6 @@
 # Planar Rigid-Body Dynamics for Serial Chains
 
-`planar_dynamics` computes the motion of a fixed-base planar serial chain from joint torques. It uses NumPy and runs without the original course framework.
-
+`planar_dynamics` computes the motion of a fixed-base planar serial chain from joint torques.
 - **Forward dynamics** solves the coupled equations for any positive link count.
 - **Kinematics** returns endpoint position and velocity in the base frame.
 - **Integration** returns a fresh state and leaves caller arrays unchanged.
