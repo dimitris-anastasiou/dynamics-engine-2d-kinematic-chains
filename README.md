@@ -20,7 +20,7 @@ The package models uniform rods and revolute joints. It excludes contact, joint 
 
 ## Table of Contents
 
-- [Original Demonstrations](#original-demonstrations)
+- [Demonstrations](#demonstrations)
 - [Installation & Setup](#installation--setup)
   - [Dependencies](#dependencies)
   - [Installation](#installation)
@@ -32,13 +32,13 @@ The package models uniform rods and revolute joints. It excludes contact, joint 
 
 
 
-## Original Demonstrations
+## Demonstrations
 
 | 3-Link Robot | 2-Link Robot | 1-Link Robot |
 |---|---|---|
 | [![YouTube Video 1](https://img.youtube.com/vi/vBX-3_Odsxo/0.jpg)](https://www.youtube.com/watch?v=vBX-3_Odsxo) | [![YouTube Video 2](https://img.youtube.com/vi/mm9u_s_-hEk/0.jpg)](https://www.youtube.com/watch?v=mm9u_s_-hEk) | [![YouTube Video 3](https://img.youtube.com/vi/hCSBlupd65Y/0.jpg)](https://www.youtube.com/watch?v=hCSBlupd65Y) |
 
-These videos show the original external environment. The linked recordings are historical examples.
+These videos illustrate how the dynamics model simulates the motion of one-, two- and three-link chains.
 
 
 ---
